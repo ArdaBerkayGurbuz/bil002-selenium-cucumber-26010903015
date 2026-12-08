@@ -6,6 +6,7 @@ import tr.edu.sakarya.bil002.ui.pages.CartPage;
 import tr.edu.sakarya.bil002.ui.pages.CheckoutPage;
 import tr.edu.sakarya.bil002.ui.pages.InventoryPage;
 import tr.edu.sakarya.bil002.ui.pages.LoginPage;
+import tr.edu.sakarya.bil002.ui.pages.ProductDetailPage;
 
 /**
  * Bir senaryo boyunca paylaşılan durum: tarayıcı + sayfa nesneleri.
@@ -21,6 +22,7 @@ public class TestContext {
     private InventoryPage inventoryPage;
     private CartPage cartPage;
     private CheckoutPage checkoutPage;
+    private ProductDetailPage productDetailPage;
 
     public TestContext() {
         this.driver = DriverFactory.olustur();
@@ -57,6 +59,13 @@ public class TestContext {
             checkoutPage = new CheckoutPage(driver);
         }
         return checkoutPage;
+    }
+
+    public ProductDetailPage urunDetay() {
+        if (productDetailPage == null) {
+            productDetailPage = new ProductDetailPage(driver);
+        }
+        return productDetailPage;
     }
 
     /** Tarayıcıyı kapatır. */

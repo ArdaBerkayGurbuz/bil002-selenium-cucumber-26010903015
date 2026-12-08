@@ -25,3 +25,10 @@ Feature: Ödeme Akışı
       |      | Gürbüz | 54000 | First Name is required  |
       | Arda |        | 54000 | Last Name is required   |
       | Arda | Gürbüz |       | Postal Code is required |
+
+  # Alternatif akış: müşteri bilgi sayfasından vazgeçer, sepet ve ürün korunur.
+  Scenario: Ödeme adımından vazgeçilince sepete dönülür ve ürün korunur
+    When ödeme bilgi sayfasını açarım
+    And ödemeden vazgeçerim
+    Then sepet sayfasına dönmüş olmalıyım
+    And sepet sayfasında "Sauce Labs Backpack" ürünü listelenmeli

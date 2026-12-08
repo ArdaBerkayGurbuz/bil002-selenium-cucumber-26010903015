@@ -56,6 +56,17 @@ public class InventoryPage extends BasePage {
         tikla(CIKIS_LINKI);
     }
 
+    /** Ürün listesinde verilen ürünün fiyatını ("$9.99" gibi) döndürür. */
+    public String listeFiyati(String urunAdi) {
+        return metinAl(By.xpath("//div[@data-test='inventory-item'][.//div[@data-test='inventory-item-name'"
+                + " and normalize-space()='" + urunAdi + "']]//div[@data-test='inventory-item-price']"));
+    }
+
+    /** Ürün adına tıklayarak ürün detay sayfasını açar. */
+    public void urunDetayinaGit(String urunAdi) {
+        tikla(By.xpath("//a[.//div[@data-test='inventory-item-name' and normalize-space()='" + urunAdi + "']]"));
+    }
+
     /** Ürün adını sitenin kimlik biçimine çevirir (küçük harf, boşluk yerine tire). */
     static String kisaAd(String urunAdi) {
         return urunAdi.toLowerCase(Locale.ENGLISH).replace(' ', '-');
