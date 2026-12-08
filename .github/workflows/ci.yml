@@ -1,0 +1,37 @@
+name: UI Testleri (Selenium + Cucumber)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  ui-test:
+    name: ui-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodu çek
+        uses: actions/checkout@v4
+
+      - name: Java 17 kurulumu (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # GitHub'ın ubuntu imajında Chrome hazır gelir; testler pencere açmadan (headless) koşar.
+      - name: Testleri çalıştır (headless Chrome)
+        run: mvn -B test -Dheadless=true
+
+      - name: Cucumber raporunu ve ekran görüntülerini yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-raporu
+          path: |
+            target/cucumber.html
+            target/screenshots/
+          if-no-files-found: warn
