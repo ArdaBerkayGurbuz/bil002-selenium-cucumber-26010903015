@@ -1,11 +1,9 @@
 package tr.edu.sakarya.bil002.ui.pages;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 
 /**
  * Sepet sayfası: sepetteki ürünleri listeleme, ürün çıkarma ve ödeme adımına geçme.
@@ -27,7 +25,7 @@ public class CartPage extends BasePage {
 
     /** Sepetteki ürünlerin adlarını döndürür (en az bir ürün yüklenene kadar bekler). */
     public List<String> urunAdlari() {
-        return hepsiniBekle(URUN_ADLARI).stream().map(WebElement::getText).collect(Collectors.toList());
+        return metinleriAl(URUN_ADLARI);
     }
 
     /** Ürün adına göre "Remove" düğmesine basar: "Sauce Labs Onesie" -> "remove-sauce-labs-onesie". */

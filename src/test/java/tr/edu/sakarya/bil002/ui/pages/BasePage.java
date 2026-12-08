@@ -2,8 +2,10 @@ package tr.edu.sakarya.bil002.ui.pages;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -54,6 +56,20 @@ public abstract class BasePage {
     /** Birden fazla öğenin en az biri yüklenene kadar bekler ve hepsini döndürür. */
     protected List<WebElement> hepsiniBekle(By konum) {
         return bekle.until(ExpectedConditions.presenceOfAllElementsLocatedBy(konum));
+    }
+
+    /**
+     * Eşleşen tüm öğelerin metinlerini döndürür. Sayfa o sırada yeniden çizilirse (stale element) okuma
+     * baştan denenir; böylece öğe referansı bayatlasa bile test kararlı kalır.
+     */
+    protected List<String> metinleriAl(By konum) {
+        return bekle.ignoring(StaleElementReferenceException.class).until(d -> {
+            List<WebElement> ogeler = d.findElements(konum);
+            if (ogeler.isEmpty()) {
+                return null;
+            }
+            return ogeler.stream().map(WebElement::getText).collect(Collectors.toList());
+        });
     }
 
     /** Öğe görünür hale gelirse true, süre dolarsa false döner (öğenin yokluğu beklenen durumlar için). */
